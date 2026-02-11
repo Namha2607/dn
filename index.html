@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You My Best Friend?</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+  text-align:center;
+  padding:20px;
+}
+
+.container{
+  width:100%;
+  max-width:500px;
+  z-index:2;
+}
+
+h1{
+  font-size:1.8rem;
+  margin-bottom:30px;
+  color:#fff;
+}
+
+button{
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yesBtn{
+  background:#ff4d6d;
+  color:white;
+}
+
+.noBtn{
+  background:#444;
+  color:white;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* Envelope */
+.envelope-wrapper{
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.envelope{
+  width:220px;
+  height:150px;
+  background:#ff4d6d;
+  position:relative;
+  cursor:pointer;
+  border-radius:8px;
+}
+
+.flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#ff758f;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  transform-origin:top;
+  transition:0.8s ease;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+.tap-text{
+  margin-top:15px;
+  color:white;
+  font-size:0.9rem;
+}
+
+/* Letter */
+.messageBox{
+  display:none;
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  max-height:70vh;
+  overflow-y:auto;
+  font-size:0.9rem;
+  line-height:1.6;
+  margin-top:20px;
+}
+
+.typing{
+  white-space:pre-wrap;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes float{
+  0%{ transform:translateY(100vh) scale(1); opacity:1; }
+  100%{ transform:translateY(-10vh) scale(1.5); opacity:0; }
+}
+
+@media(max-width:480px){
+  h1{ font-size:1.5rem; }
+  button{ font-size:0.9rem; padding:10px 20px; }
+  .messageBox{ font-size:0.85rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="questionPage">
+  <h1>Are you my best friend?</h1>
+  <button class="yesBtn" onclick="startFlow('yes')">Yes</button>
+  <button class="yesBtn" onclick="startFlow('yes')">YESS</button>
+  <button class="noBtn" onclick="startFlow('no')">No</button>
+</div>
+
+<div class="container envelope-wrapper" id="envelopePage">
+  <div class="envelope" id="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+  </div>
+  <div class="tap-text">Tap the envelope 💌</div>
+
+  <div class="messageBox" id="messageBox">
+    <div class="typing" id="text"></div>
+  </div>
+</div>
+
+<script>
+
+let selectedType = "yes";
+
+const message = `I don’t even know where to begin, but I know I need to say this properly. I am truly, deeply sorry for not being there for you when you needed me the most. That thought has been sitting heavy on my heart. You have always shown up for me, stood by me, supported me in ways I can never fully explain — and when it was my turn to do the same, I failed you. I am so sorry.
+
+You mean the world to me. Our friendship is not something small or casual in my life — it’s one of the most important bonds I have. Knowing that I wasn’t there during a time when you needed strength, comfort, or even just someone to listen… it hurts me. I can only imagine how alone you must have felt, and I hate that I contributed to that feeling.
+
+I’m sorry for breaking your trust. I’m sorry if I made you feel like you couldn’t rely on me. That was never my intention, but I understand that intentions don’t undo actions. You deserved better from me. You deserved someone who would drop everything and stand beside you without hesitation.
+
+Please know that my absence was not a reflection of how much you matter to me. You matter more than I sometimes know how to express. You have been my safe place, my constant, my person — and I should have been that for you too. I regret that I wasn’t.
+
+I don’t expect instant forgiveness, but I hope you can find it in your heart to give me another chance to prove that I can be the friend you deserve. I am here now, fully, genuinely, and with a heart that never wants to make the same mistake again.
+
+You are not just my best friend — you are family to me. And I am so, so sorry for letting you down. 🤍`;
+
+function startFlow(type){
+  selectedType = type;
+  document.getElementById("questionPage").style.display="none";
+  document.getElementById("envelopePage").style.display="flex";
+}
+
+function openEnvelope(){
+  document.getElementById("envelope").classList.add("open");
+  setTimeout(()=>{
+    document.getElementById("messageBox").style.display="block";
+    startTyping();
+    createHearts();
+  },800);
+}
+
+function startTyping(){
+  let i=0;
+  const speed=20;
+  function typeWriter(){
+    if(i < message.length){
+      document.getElementById("text").innerHTML += message.charAt(i);
+      i++;
+      setTimeout(typeWriter,speed);
+    }
+  }
+  typeWriter();
+}
+
+function createHearts(){
+  const heartSymbol = selectedType === "yes" ? "❤️" : "💔";
+  for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML=heartSymbol;
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+  }
+}
+
+</script>
+
+</body>
+</html>
